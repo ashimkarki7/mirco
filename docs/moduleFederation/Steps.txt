@@ -1,0 +1,32 @@
+Host (Container) and one as Remote (Products)
+Remote Decide which Modules you want to make available to other projects
+
+new ModuleFederationPlugin({
+name:'products',
+filename:'remoteEntry.js',
+expose:{
+'./ProductsIndex': './src/index'
+},
+
+now in host, decide which files you want to get from the host
+
+
+
+
+
+THe Development Process
+We have each incharge of sub-project.
+for team number 1 might be in charge of cart
+they can develop cart by theirself in isolation. they dont have to care about what anu other team is doing. they can have their own dependencies their own tooling and the only requirement
+is that they make use of web pack and module fedaration plugin. go in isolation
+
+for team number 2  in charge of products
+same just for products location and navigate to localhost:8082. go in isolation
+
+for team number in charge of container
+npm start in all three projects  (using con-currently to run all three projects at once).
+
+
+html files are  not required in products and cart only used in development  and get them visisble. but in production we dont use any kind of  index.html for cart and products .. we ll be using only during development and for production well be using just
+container's index .html
+
