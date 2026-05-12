@@ -13,6 +13,7 @@ filename:'remoteEntry.js',
 exposes:{
 './CartShow': './src/index'
 },
+shared:['faker'],
 }),
 new HTMLWebpackPlugin({
 template: './Public/index.html',
