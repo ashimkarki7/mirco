@@ -4,18 +4,18 @@ const ModuleFederationPlugin = require('webpack/lib/container/ModuleFederationPl
 module.exports = {
 mode: 'development',
 devServer: {
-port: 8081,
+port: 8082,
 },
 plugins: [
 new ModuleFederationPlugin({
-name:'carts',
+name:'cart',
 filename:'remoteEntry.js',
 exposes:{
 './Carts': './src/index'
 },
 }),
 new HTMLWebpackPlugin({
-template: './public/index.html',
+template: './Public/index.html',
 })
 ]
 };
