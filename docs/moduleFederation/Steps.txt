@@ -30,3 +30,45 @@ npm start in all three projects  (using con-currently to run all three projects 
 html files are  not required in products and cart only used in development  and get them visisble. but in production we dont use any kind of  index.html for cart and products .. we ll be using only during development and for production well be using just
 container's index .html
 
+
+20. Using Shared Modules (Shared Dependency )
+
+As both microFront end Runs their own version of fakers dependency as in individualdependecny.png. this is not good especially as faker module is very very large. we need to make sure we dont need to load two copies of it
+like dedupe  to deduplication in vite config.js
+Here we can do this by using module federation plugin .
+action that going to occur as in dedupeaction.png shows
+
+
+Container fetches Products remoteEntry.js file
+Container fetches Cart remoteEntry.js file
+Container notices that both require Faker!
+Container can choose to load only one copy from either Cart
+or Products
+Single copy is made available to both Cart + Products
+
+
+exposes:{
+'./CartShow': './src/index'
+},
+shared:['faker'],
+}), looks for other application sharing this library
+
+In a Module Federation container (host app) (or shell), your src/index.js typically looks like:
+ Remote is the micro-frontend application exposing components to be consumed
+
+js
+// src/index.js  ← this is the real entry point
+import('./bootstrap');  // async dynamic import
+instead of import ./bootstrap above function
+
+The shared key is about runtime deduplication, not about removing the dependency from the project
+
+Unfortunately when we add  faker module in our first products index.js that import faker  is to be loaded up by default asynchronously
+
+
+we have created function import bootstrap.js and in index.js  for both remotes (Cart and Products) were are using async for boostrap in each cart and products to
+load out individually.
+
+Once the container runs we can see that only one version of the faker library runs in main app.
+these two projects might be developed by totally different engineering teams. They can decide they could totally use diffent versions of the faker module (or any library)
+
