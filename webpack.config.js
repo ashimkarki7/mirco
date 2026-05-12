@@ -11,7 +11,7 @@ new ModuleFederationPlugin({
 name:'cart',
 filename:'remoteEntry.js',
 exposes:{
-'./Carts': './src/index'
+'./CartShow': './src/index'
 },
 }),
 new HTMLWebpackPlugin({
