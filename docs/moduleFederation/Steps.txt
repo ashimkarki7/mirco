@@ -72,3 +72,50 @@ load out individually.
 Once the container runs we can see that only one version of the faker library runs in main app.
 these two projects might be developed by totally different engineering teams. They can decide they could totally use diffent versions of the faker module (or any library)
 
+
+if two version are added of faker both different version are imported over here. so different subproject we load different copies of each framework .
+module federation will look into package file and load up two different version of these modules if version signies very much difference among them will load new version.
+
+We can't load multiple copies of react but running different version of library can be loaded
+
+also we can prevent the behaviour to load multiple copies as multiple react copies leads to error
+new ModuleFederationPlugin({
+name:'cart',
+filename:'remoteEntry.js',
+exposes:{
+'./CartShow': './src/index'
+},
+shared:['faker'],
+}),
+to
+shared: {
+faker:{
+singleton:true
+} means we only want to load once copy of faker no matter what in all remotes web pack configs. single loads only once copy if the base versions are nearby each other  like patches
+
+
+Sub-App Execution Context
+The Dev Team has  full access to public html file and  can change id to anything for example the product team in index.html of product features and make changes but
+product team can't control the structure of container public/html of container html file
+
+document.querySelector('#dev-products').innerHTML = products
+so the product team can't assume  or guarentee the container has #dev-products
+
+ Context/Situation #1
+
+ We are running this file in development in isolation
+ We are using our local index.html file
+ Which DEFNITELY has an element with an id of 'dev-products
+ We want to immediately render our app into that element
+
+
+Context/Situation #2
+
+We are running this file in develpment or production
+through the CONTAINER app
+NO GUARANTEE that an element with an id of 'dev-products
+WE DO NOT WANT try to immediately render the app
+
+
+
+
