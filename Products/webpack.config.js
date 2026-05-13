@@ -11,9 +11,12 @@ new ModuleFederationPlugin({
 name:'products',
 filename:'remoteEntry.js',
 exposes:{
-'./ProductsIndex': './src/index'
+// './ProductsIndex': './src/index'
+'./ProductsIndex': './src/bootstrap'
 },
-shared:['faker'],
+shared:{faker:{
+singleton:true,
+}},
 }),
   new HTMLWebpackPlugin({
   template: './public/index.html',
