@@ -2,13 +2,13 @@
   "name": "cart",
   "version": "1.0.0",
   "description": "microFrontEnd Modules",
-  "main": "index.js",
   "scripts": {
-    "start": "webpack serve"
+    "start": "webpack serve --config config/webpack.dev.js",
+    "build": "webpack --config config/webpack.prod.js"
   },
   "repository": {
     "type": "git",
-    "url": "https://git.codavatar.tech/ashimkarki/microfrontendcoursecart.git"
+    "url": "https://git.codavatar.tech/dialaxy/microfrontendcoursecart.git"
   },
   "author": "",
   "license": "ISC",

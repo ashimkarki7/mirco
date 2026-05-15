@@ -1,27 +1,47 @@
-import faker from 'faker';
+import React from 'react';
+import { createRoot } from 'react-dom/client';
+import { createMemoryHistory, createBrowserHistory } from 'history';
+import App from './App';
 
+// Mount function to start up the app
+const mount = (el, { onNavigate, defaultHistory, initialPath }) => {
+const history =
+  defaultHistory ||
+  createMemoryHistory({
+  initialEntries: [initialPath],
+  });
 
-const cartMount = (element) => {
-const cartText = `<div>You have ${faker.random.number()} items in your cart</div>`
-
-console.info('ff',cartText)
-
-element.innerHTML = cartText;
+if (onNavigate) {
+history.listen((update) => {
+onNavigate({ pathname: update.location.pathname });
+});
 }
 
+const root = createRoot(el);
+console.info(`Root ${el}`);
+root.render(<App history={history} />);
 
-if (process.env.NODE_ENV !== 'development') {
-console.log('test');
-//how can we know if the  app is running isolated eith by div or flags
-const el = document.querySelector('#dev-carts');
+return {
+onParentNavigate({ pathname: nextPathname }) {
+const { pathname } = history.location;
 
-//Assuming our container doest have an element with id  'dev-carts'...
-if (el){
-//We are probably running in isolation.
-cartMount(el);
+if (pathname !== nextPathname) {
+history.push(nextPathname);
+}
+},
+};
+};
+
+// If we are in development and in isolation,
+// call mount immediately
+if (process.env.NODE_ENV === 'development') {
+const devRoot = document.querySelector('#_marketing-dev-root');
+
+if (devRoot) {
+mount(devRoot, { defaultHistory: createBrowserHistory() });
+}
 }
 
-}
-
-
-export {cartMount};
+// We are running through container
+// and we should export the mount function
+export { mount };
