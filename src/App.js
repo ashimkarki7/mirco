@@ -3,40 +3,45 @@ import { BrowserRouter, Route, Routes, Navigate, useNavigate } from 'react-route
 import { StyledEngineProvider } from '@mui/material/styles';
 
 import Progress from './components/Progress';
-import Header from './components/Header';
+// import Header from './components/Header';
 
 const MarketingLazy = lazy(() => import('./components/MarketingApp'));
-const AuthLazy = lazy(() => import('./components/AuthApp'));
-const DashboardLazy = lazy(() => import('./components/DashboardApp'));
+// const AuthLazy = lazy(() => import('./components/AuthApp'));
+// const DashboardLazy = lazy(() => import('./components/DashboardApp'));
 
 const App = () => {
-  const [isSignedIn, setIsSignedIn] = useState(false);
-  const navigate = useNavigate();
+  // const [isSignedIn, setIsSignedIn] = useState(false);
+  // const navigate = useNavigate();
 
-  const handleSignIn = () => {
-    setIsSignedIn(true);
-    navigate('/dashboard');
-  };
+  // const handleSignIn = () => {
+  //   setIsSignedIn(true);
+  //   navigate('/dashboard');
+  // };
 
   return (
       <StyledEngineProvider injectFirst>
-        <div>
-          <Header
-            onSignOut={() => setIsSignedIn(false)}
-            isSignedIn={isSignedIn}
-          />
+      <h1>
+      hy
+      </h1>
+      <hr/>
+
+        {/*<div>*/}
+        {/*  <Header*/}
+        {/*    onSignOut={() => setIsSignedIn(false)}*/}
+        {/*    isSignedIn={isSignedIn}*/}
+        {/*  />*/}
           <Suspense fallback={<Progress />}>
             <Routes>
-              <Route path="/auth/*" element={
-                <AuthLazy onSignIn={handleSignIn} />
-              } />
-              <Route path="/dashboard" element={
-                !isSignedIn ? <Navigate to="/" /> : <DashboardLazy />
-              } />
+              {/*<Route path="/auth/*" element={*/}
+              {/*  <AuthLazy onSignIn={handleSignIn} />*/}
+              {/*} />*/}
+              {/*<Route path="/dashboard" element={*/}
+              {/*  !isSignedIn ? <Navigate to="/" /> : <DashboardLazy />*/}
+              {/*} />*/}
               <Route path="/*" element={<MarketingLazy />} />
             </Routes>
           </Suspense>
-        </div>
+        {/*</div>*/}
       </StyledEngineProvider>
   );
 };

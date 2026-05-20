@@ -119,6 +119,44 @@ WE DO NOT WANT try to immediately render the app
 
 
 
+section 5 / generic ties between Projects
+why import the mount function
+
+import React from 'react';
+import { Marketing ReactComponent } from
+console.log(mount);
+export default () => {
+return <Marketing ReactComponent />;
+};
+for application to be displayed
+
+Uses React => Container
+                (↑)
+           MarketingApp React          Why aren't we Component doing this?
+                (↑)
+Uses React =>  Marketing
+around our project that we had set up originally. as in image importFunctionMount
 
 
+lose coupling and limiting the  classes as in inflexibleRequirements.
+Instead  of Depending and later changing the containers Framework later possible angualr or vue or other
+we could use mount Fucntion to load that up instead of creating dependencies
 
+Also if we change parent container to other framework the  downside would be we have start fixing the dependecnies as well
+other way marketing uses other framework   now marketing cant export react and so  we can't implement other components to main app
+
+were going to have components and marketingApp.js
+inisde we import mount fucntion and use effect and useRef for referencing out react app
+so we do use
+useEffect (()=>{
+mount (ref.current)
+});
+return <div ref={ref}/> mount is gonna take ref to that function and render it to the div
+fully reusable as long as that app can render its app into some arbitrary HTML element (with angular, html, vue)
+
+
+As in Remote adding shared dependencies when using a lot of modules rather than writing all shared  and updated
+
+To delegate shared module instead of going in all the app
+
+Web pack to take care of updated Dependencies or updated version

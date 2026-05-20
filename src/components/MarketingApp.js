@@ -2,6 +2,8 @@ import { mount } from 'marketing/MarketingApp';
 import React, { useRef, useEffect } from 'react';
 import { useNavigate, useLocation } from 'react-router-dom';
 
+console.log('ff',('./'))
+
 export default () => {
   const ref = useRef(null);
   const location = useLocation();
