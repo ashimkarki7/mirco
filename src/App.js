@@ -3,15 +3,15 @@ import { BrowserRouter, Route, Routes, Navigate, useNavigate } from 'react-route
 import { StyledEngineProvider } from '@mui/material/styles';
 
 import Progress from './components/Progress';
-// import Header from './components/Header';
+import Header from './components/Header';
 
 const MarketingLazy = lazy(() => import('./components/MarketingApp'));
 // const AuthLazy = lazy(() => import('./components/AuthApp'));
 // const DashboardLazy = lazy(() => import('./components/DashboardApp'));
 
 const App = () => {
-  // const [isSignedIn, setIsSignedIn] = useState(false);
-  // const navigate = useNavigate();
+  const [isSignedIn, setIsSignedIn] = useState(false);
+  const navigate = useNavigate();
 
   // const handleSignIn = () => {
   //   setIsSignedIn(true);
@@ -20,16 +20,11 @@ const App = () => {
 
   return (
       <StyledEngineProvider injectFirst>
-      <h1>
-      hy
-      </h1>
-      <hr/>
-
-        {/*<div>*/}
-        {/*  <Header*/}
-        {/*    onSignOut={() => setIsSignedIn(false)}*/}
-        {/*    isSignedIn={isSignedIn}*/}
-        {/*  />*/}
+        <div>
+          <Header
+            onSignOut={() => setIsSignedIn(false)}
+            isSignedIn={isSignedIn}
+          />
           <Suspense fallback={<Progress />}>
             <Routes>
               {/*<Route path="/auth/*" element={*/}
@@ -41,7 +36,7 @@ const App = () => {
               <Route path="/*" element={<MarketingLazy />} />
             </Routes>
           </Suspense>
-        {/*</div>*/}
+        </div>
       </StyledEngineProvider>
   );
 };

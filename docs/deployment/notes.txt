@@ -40,3 +40,33 @@
                           ║                                                                         ║
                           ║                                                                         ║
                           ╚═════════════════════════════════════════════════════════════════════════╝
+
+
+After piplelines
+
+login to s3.console.aws.amazon and create a bucket
+region
+
+
+acees
+make it accessible currently bucket and object not public
+
+properties
+static website hosting
+host a static website selected
+
+in the index document the index.html file
+
+uncheck block all public messages
+
+edit bucket policy generate a policy
+a policy multiple service on aws to talk to each other and  access different feature inside of them
+
+were going to create a policy that is going to allow our cloud front distribution  to access all files will load into the policy
+effect allow
+principal *
+for actions  getObject
+
+
+
+Handling Css in MicroFrontEnds
