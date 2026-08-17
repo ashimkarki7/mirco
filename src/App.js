@@ -6,17 +6,17 @@ import Progress from './components/Progress';
 import Header from './components/Header';
 
 const MarketingLazy = lazy(() => import('./components/MarketingApp'));
-// const AuthLazy = lazy(() => import('./components/AuthApp'));
-// const DashboardLazy = lazy(() => import('./components/DashboardApp'));
+const AuthLazy = lazy(() => import('./components/AuthApp'));
+const DashboardLazy = lazy(() => import('./components/DashboardApp'));
 
 const App = () => {
   const [isSignedIn, setIsSignedIn] = useState(false);
   const navigate = useNavigate();
 
-  // const handleSignIn = () => {
-  //   setIsSignedIn(true);
-  //   navigate('/dashboard');
-  // };
+  const handleSignIn = () => {
+    setIsSignedIn(true);
+    navigate('/dashboard');
+  };
 
   return (
       <StyledEngineProvider injectFirst>
@@ -27,9 +27,9 @@ const App = () => {
           />
           <Suspense fallback={<Progress />}>
             <Routes>
-              {/*<Route path="/auth/*" element={*/}
-              {/*  <AuthLazy onSignIn={handleSignIn} />*/}
-              {/*} />*/}
+              <Route path="/auth/*" element={
+                <AuthLazy onSignIn={handleSignIn} />
+              } />
               {/*<Route path="/dashboard" element={*/}
               {/*  !isSignedIn ? <Navigate to="/" /> : <DashboardLazy />*/}
               {/*} />*/}

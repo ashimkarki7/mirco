@@ -1,0 +1,56 @@
+scoping or css
+
+Scoping that will affect the auth project and not marketing one
+As shown in cssScopingSOlutions.png
+
+use a cssinjs library
+ these libraries are where you write some css inside of  your  javascript and try to apply to very specific
+elements. the way the lot of these libraries work will cause that css to be automatically scope for you.
+As in css-in-js.png file
+we want to apply css just to our authentication application or maybe just say,sign in page . to do some we would write some js code
+is eventually going to generate some css. as css is generated we would generate it to hased randomly values will be applied to style for sign in page
+it will not affect auth if classname is not applied.
+
+Other two optuons use vue's built in component style scoping or use angulars built in component style scoping
+
+ use scoped id for each micro Front end Boot Startup
+
+NameSpace all of your css
+use a parent classname for each of different sub-project with different classname in parent.
+
+css coming from a component library or css library (bootstrap)
+material ui uses css in js
+
+bootstrap or bulma manually build the css library and apply namespacing techniques to it. some version of bootstrap
+were using accross the board
+
+if we upgrade bootstrap in one project and the other one use old version they might have a difference in classes and
+might conflict throughout the app
+maay require rewrite all classname and upgrading all css
+
+
+we have difference between production and  local
+
+
+
+{ heroContent: 'makeStyles-heroContent +2'}       .makeStyles-heroContent-2 { padding: '...' }
+We need to apply this randomly                            This CSS automatically gets
+generated class name to some                                             added to the page
+element in our component
+                                                              Assumption: In production only, we might want
+                                                              to extract this generated CSS selector + rule into
+                                                              a separate CSS stylesheet
+
+                                                              To make the generated CSS as small as
+                                                              possible, the selector is turned into
+                                                              make a really big assumption. etc
+this css and library were using  and many others you make use of big assumption. They assume that in production when you extract all the css
+or hwen css is generated  you might want to textract all css selection + rule in speerate file
+
+when you want to extract all the css you might not want to have a really really long class name for every single element your trying to make use of
+because for every different class name ,every single time you make use of it that represent additional characaters that has to be used. when they are for production they
+ r not going to use a randomly generated classname . they decide to change that ti smaller like jss1, jss2,jjs3 and so on
+ { heroContent: 'jss1'} and next time we need a randomly generated classname it go to jss2, 4,5 and so on
+
+StyleProvide is used to customize all this css and generated stuff
+

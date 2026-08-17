@@ -70,3 +70,12 @@ for actions  getObject
 
 
 Handling Css in MicroFrontEnds
+
+different looking screen between our porudction site and our local site
+
+issue handling css in general in front in css app
+Project by differnet approaches to handling and developing css
+
+scenario use starts to navigate between pricing page and sign in page
+
+so both container and landing page generates same css that is why were seeing collision in the process
