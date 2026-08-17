@@ -1,0 +1,81 @@
+
+
+
+╔════════════╗
+║Deployment  ║
+║            ║
+╚════════════╝
+
+╔═════════════════════════════════════════════════════════════════════════╗
+║Want to deploy each microfrontend independently (including the container)║
+║                                                                         ║
+║                                                                         ║
+╚═════════════════════════════════════════════════════════════════════════╝
+
+                                                            (↑)
+
+                        ╔═════════════════════════════════════════════════════════════════════════╗
+                        ║Location of child app remoteEntry.js files must be known at build time!  ║
+                        ║                                                                         ║
+                        ║                                                                         ║
+                        ╚═════════════════════════════════════════════════════════════════════════╝
+                                                            (↑)
+                          ╔═════════════════════════════════════════════════════════════════════════╗
+                          ║Many front-end deployment solutions assume you're deploying a single     ║
+                          ║                                                                         ║
+                          ║                                                                         ║
+                          ╚═════════════════════════════════════════════════════════════════════════╝
+                                                            (↑)
+                          ╔═════════════════════════════════════════════════════════════════════════╗
+                          ║project - we need something that can handle multiple different ones      ║
+                          ║                                                                         ║
+                          ║                                                                         ║
+                          ╚═════════════════════════════════════════════════════════════════════════╝
+                                                          (↑)
+
+                          ╔═════════════════════════════════════════════════════════════════════════╗
+                          ║Probably need a CI/CD pipeline of some sort                              ║
+                          ║ At present, the remoteEntry.js file name is fixed! Need to think about  ║
+                          ║ caching issues                                                          ║
+                          ║                                                                         ║
+                          ║                                                                         ║
+                          ╚═════════════════════════════════════════════════════════════════════════╝
+
+
+After piplelines
+
+login to s3.console.aws.amazon and create a bucket
+region
+
+
+acees
+make it accessible currently bucket and object not public
+
+properties
+static website hosting
+host a static website selected
+
+in the index document the index.html file
+
+uncheck block all public messages
+
+edit bucket policy generate a policy
+a policy multiple service on aws to talk to each other and  access different feature inside of them
+
+were going to create a policy that is going to allow our cloud front distribution  to access all files will load into the policy
+effect allow
+principal *
+for actions  getObject
+
+
+
+Handling Css in MicroFrontEnds
+
+different looking screen between our porudction site and our local site
+
+issue handling css in general in front in css app
+Project by differnet approaches to handling and developing css
+
+scenario use starts to navigate between pricing page and sign in page
+
+so both container and landing page generates same css that is why were seeing collision in the process

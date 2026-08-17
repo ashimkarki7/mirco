@@ -1,0 +1,67 @@
+webpackimage.png as in the diagram we just wrote boostrap.js file
+inside we added a import statement to get faker module
+here faker module is not just one single file here faker module composed  of many file internally. when we wrote import statement we want to get collection of different file from module and make use of that file inside our boostrap.js file
+
+couple of different dependency that constitutes faker module
+
+Webpack Combines many files into one default file main.js( frequently bundle.js)
+
+2nd step
+
+we need to generate it on the web browser
+steps
+require webpack  dev server
+
+it will take the output from webpack proccess and make it avaialble on the browser
+
+we add dev
+devServer: {
+port: 8081,
+},
+
+in package .json
+  "scripts": {
+    "start": "webpack serve"
+  },
+  then preview 8081/main.js
+  to see the content we have to run an html document. and from public
+  <!DOCTYPE html>
+  <html>
+  <head>
+  <meta charset="utf-8">
+  </head>
+  <body>
+  </body>
+  </html>  making use of web pack we going to have web figure us out instead of manually referencing
+  html script tags that tries to load bundle.js or main.js inside dist
+  it would be challenging  to identify  unpredictable filenames
+  web pack html plugin it gonna look at the filenames and automatically update to reference script tags . its going to add into html docs
+
+
+
+
+
+new ModuleFederationPlugin({
+name:'container',
+remotes:{
+products:'products@http://localhost:8081/remoteEntry.js'
+}
+}),
+  new HtmlWebpackPlugin({
+  template: './public/index.html',
+  }),
+]
+}
+when ever we are creating a host module name : our container is a host it is trying to use some code from other project, a name is only required when we are creating a remote,
+Remember a remote is something that is trying to share code with the outside world. even though name is not unused in host (container) we add it for convention to add it.
+
+next we have remotes => it decides how webpack is either going to load up that remote entry .js file
+
+
+import 'products/ProductsIndex';
+console.info('Container'); here in index.js we import bootstrap for time to load  products and products ,
+When we build our project, and it compiled or processed by web pack . web pack can see were trying to import a module that begins with the products. if webpack cannot find a products dependency
+Inside of our node modules directory then its going to look at the module federation plugin. specifically the remotes section inside these object its gonna see if there are any keys inside of here
+that have the word products
+so import matches with the key products right in the webpack configuration. this tells webpack to implement this import  or try to actually get access
+

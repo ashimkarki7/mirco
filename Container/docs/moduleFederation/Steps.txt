@@ -1,0 +1,162 @@
+Host (Container) and one as Remote (Products)
+Remote Decide which Modules you want to make available to other projects
+
+new ModuleFederationPlugin({
+name:'products',
+filename:'remoteEntry.js',
+expose:{
+'./ProductsIndex': './src/index'
+},
+
+now in host, decide which files you want to get from the host
+
+
+
+
+
+THe Development Process
+We have each incharge of sub-project.
+for team number 1 might be in charge of cart
+they can develop cart by theirself in isolation. they dont have to care about what anu other team is doing. they can have their own dependencies their own tooling and the only requirement
+is that they make use of web pack and module fedaration plugin. go in isolation
+
+for team number 2  in charge of products
+same just for products location and navigate to localhost:8082. go in isolation
+
+for team number in charge of container
+npm start in all three projects  (using con-currently to run all three projects at once).
+
+
+html files are  not required in products and cart only used in development  and get them visisble. but in production we dont use any kind of  index.html for cart and products .. we ll be using only during development and for production well be using just
+container's index .html
+
+
+20. Using Shared Modules (Shared Dependency )
+
+As both microFront end Runs their own version of fakers dependency as in individualdependecny.png. this is not good especially as faker module is very very large. we need to make sure we dont need to load two copies of it
+like dedupe  to deduplication in vite config.js
+Here we can do this by using module federation plugin .
+action that going to occur as in dedupeaction.png shows
+
+
+Container fetches Products remoteEntry.js file
+Container fetches Cart remoteEntry.js file
+Container notices that both require Faker!
+Container can choose to load only one copy from either Cart
+or Products
+Single copy is made available to both Cart + Products
+
+
+exposes:{
+'./CartShow': './src/index'
+},
+shared:['faker'],
+}), looks for other application sharing this library
+
+In a Module Federation container (host app) (or shell), your src/index.js typically looks like:
+ Remote is the micro-frontend application exposing components to be consumed
+
+js
+// src/index.js  ← this is the real entry point
+import('./bootstrap');  // async dynamic import
+instead of import ./bootstrap above function
+
+The shared key is about runtime deduplication, not about removing the dependency from the project
+
+Unfortunately when we add  faker module in our first products index.js that import faker  is to be loaded up by default asynchronously
+
+
+we have created function import bootstrap.js and in index.js  for both remotes (Cart and Products) were are using async for boostrap in each cart and products to
+load out individually.
+
+Once the container runs we can see that only one version of the faker library runs in main app.
+these two projects might be developed by totally different engineering teams. They can decide they could totally use diffent versions of the faker module (or any library)
+
+
+if two version are added of faker both different version are imported over here. so different subproject we load different copies of each framework .
+module federation will look into package file and load up two different version of these modules if version signies very much difference among them will load new version.
+
+We can't load multiple copies of react but running different version of library can be loaded
+
+also we can prevent the behaviour to load multiple copies as multiple react copies leads to error
+new ModuleFederationPlugin({
+name:'cart',
+filename:'remoteEntry.js',
+exposes:{
+'./CartShow': './src/index'
+},
+shared:['faker'],
+}),
+to
+shared: {
+faker:{
+singleton:true
+} means we only want to load once copy of faker no matter what in all remotes web pack configs. single loads only once copy if the base versions are nearby each other  like patches
+
+
+Sub-App Execution Context
+The Dev Team has  full access to public html file and  can change id to anything for example the product team in index.html of product features and make changes but
+product team can't control the structure of container public/html of container html file
+
+document.querySelector('#dev-products').innerHTML = products
+so the product team can't assume  or guarentee the container has #dev-products
+
+ Context/Situation #1
+
+ We are running this file in development in isolation
+ We are using our local index.html file
+ Which DEFNITELY has an element with an id of 'dev-products
+ We want to immediately render our app into that element
+
+
+Context/Situation #2
+
+We are running this file in develpment or production
+through the CONTAINER app
+NO GUARANTEE that an element with an id of 'dev-products
+WE DO NOT WANT try to immediately render the app
+
+
+
+
+section 5 / generic ties between Projects
+why import the mount function
+
+import React from 'react';
+import { Marketing ReactComponent } from
+console.log(mount);
+export default () => {
+return <Marketing ReactComponent />;
+};
+for application to be displayed
+
+Uses React => Container
+                (↑)
+           MarketingApp React          Why aren't we Component doing this?
+                (↑)
+Uses React =>  Marketing
+around our project that we had set up originally. as in image importFunctionMount
+
+
+lose coupling and limiting the  classes as in inflexibleRequirements.
+Instead  of Depending and later changing the containers Framework later possible angualr or vue or other
+we could use mount Fucntion to load that up instead of creating dependencies
+
+Also if we change parent container to other framework the  downside would be we have start fixing the dependecnies as well
+other way marketing uses other framework   now marketing cant export react and so  we can't implement other components to main app
+
+were going to have components and marketingApp.js
+inisde we import mount fucntion and use effect and useRef for referencing out react app
+so we do use
+useEffect (()=>{
+mount (ref.current)
+});
+return <div ref={ref}/> mount is gonna take ref to that function and render it to the div
+fully reusable as long as that app can render its app into some arbitrary HTML element (with angular, html, vue)
+
+
+As in Remote adding shared dependencies when using a lot of modules rather than writing all shared  and updated
+
+To delegate shared module instead of going in all the app
+
+Web pack to take care of updated Dependencies or updated version

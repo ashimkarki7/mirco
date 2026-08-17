@@ -1,0 +1,54 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<project version="4">
+  <component name="ChangeListManager">
+    <list default="true" id="3ef46134-0817-48a6-867b-4e662e19fc18" name="Changes" comment="">
+      <change beforePath="$PROJECT_DIR$/Cart/Public/index.html" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/Container/public/index.html" beforeDir="false" afterPath="$PROJECT_DIR$/Container/public/index.html" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/Container/src/index.html" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/Container/webpack.config.js" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/auth/config/webpack.dev.js" beforeDir="false" afterPath="$PROJECT_DIR$/auth/config/webpack.dev.js" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/auth/src/App.js" beforeDir="false" afterPath="$PROJECT_DIR$/auth/src/App.js" afterDir="false" />
+    </list>
+    <option name="SHOW_DIALOG" value="false" />
+    <option name="HIGHLIGHT_CONFLICTS" value="true" />
+    <option name="HIGHLIGHT_NON_ACTIVE_CHANGELIST" value="false" />
+    <option name="LAST_RESOLUTION" value="IGNORE" />
+  </component>
+  <component name="Git.Settings">
+    <option name="RECENT_GIT_ROOT_PATH" value="$PROJECT_DIR$" />
+  </component>
+  <component name="McpProjectServerCommands">
+    <commands />
+    <urls />
+  </component>
+  <component name="ProjectId" id="3I3By259qQ8sqbG8PLSJvK7JnRa" />
+  <component name="PropertiesComponent"><![CDATA[{
+  "keyToString": {
+    "ModuleVcsDetector.initialDetectionPerformed": "true",
+    "RunOnceActivity.MCP Project settings loaded": "true",
+    "RunOnceActivity.typescript.service.memoryLimit.init": "true",
+    "codeWithMe.voiceChat.enabledByDefault": "false",
+    "com.intellij.ml.llm.matterhorn.ej.ui.settings.DefaultModelSelectionForGA.v1": "true",
+    "junie.onboarding.icon.badge.shown": "true",
+    "to.speed.mode.migration.done": "true"
+  }
+}]]></component>
+  <component name="SharedIndexes">
+    <attachedChunks>
+      <set>
+        <option value="bundled-js-predefined-d6986cc7102b-4abd2a77f808-JavaScript-WS-262.9437.145" />
+      </set>
+    </attachedChunks>
+  </component>
+  <component name="TaskManager">
+    <task active="true" id="Default" summary="Default task">
+      <changelist id="3ef46134-0817-48a6-867b-4e662e19fc18" name="Changes" comment="" />
+      <created>1786983624616</created>
+      <option name="number" value="Default" />
+      <option name="presentableId" value="Default" />
+      <updated>1786983624616</updated>
+      <workItem from="1786983626153" duration="2000" />
+    </task>
+    <servers />
+  </component>
+</project>
