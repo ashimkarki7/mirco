@@ -17,6 +17,8 @@ export default ({ history, onSignIn }) => {
     return unlisten; // Clean up the listener on unmount
   }, [history]);
 
+  console.log('ffauth',location);
+
   return (
     <div>
       <StyledEngineProvider injectFirst>
